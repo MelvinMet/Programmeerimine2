@@ -8,7 +8,7 @@ using System.IO;
 
 namespace KooliProjekt.WebAPI.Controllers
 {
-    public class CarsController : ApiControllerBase
+    public class CarsController : AdminApiBaseController
     {
         private readonly IMediator _mediator;
 

@@ -99,6 +99,17 @@ namespace KooliProjekt.Application.Data
             context.Users.AddRange(userEntities);
             await context.SaveChangesAsync();
 
+            // Dedicated demo accounts make both authorization levels easy to try.
+            if (!await context.Users.AnyAsync(user => user.Email == "admin@example.com"))
+            {
+                context.Users.Add(new User { Name = "Demo Admin", Phone = "+37255500001", Email = "admin@example.com", IsAdmin = true, Password = KooliProjekt.Application.Authentication.PasswordHelper.Hash("DemoPassword123!") });
+            }
+            if (!await context.Users.AnyAsync(user => user.Email == "user@example.com"))
+            {
+                context.Users.Add(new User { Name = "Demo User", Phone = "+37255500002", Email = "user@example.com", IsAdmin = false, Password = KooliProjekt.Application.Authentication.PasswordHelper.Hash("DemoPassword123!") });
+            }
+            await context.SaveChangesAsync();
+
             // 5. BRONEERINGUD – 35
             var startDate = new DateTime(2026, 1, 1);
 
