@@ -22,7 +22,27 @@ namespace KooliProjekt.Application.Features.Bookings
         public async Task<OperationResult<PagedResult<BookingListItemDto>>> Handle(ListBookingsQuery request, CancellationToken cancellationToken)
         {
             var result = new OperationResult<PagedResult<BookingListItemDto>>();
-            result.Value = await _dbContext.Bookings
+            result.Value = PagedResult<BookingListItemDto>.Empty(request.PageSize);
+            if ((request.UserId.HasValue && request.UserId <= 0) || (request.CarId.HasValue && request.CarId <= 0) ||
+                (request.StartedFrom.HasValue && request.StartedTo.HasValue && request.StartedFrom > request.StartedTo) ||
+                (request.MinStartKm.HasValue && request.MaxStartKm.HasValue && request.MinStartKm > request.MaxStartKm)) return result;
+
+            var query = _dbContext.Bookings.AsQueryable();
+            if (request.UserId.HasValue) query = query.Where(booking => booking.UserId == request.UserId.Value);
+            if (request.CarId.HasValue) query = query.Where(booking => booking.CarId == request.CarId.Value);
+            if (request.StartedFrom.HasValue) query = query.Where(booking => booking.Started >= request.StartedFrom.Value);
+            if (request.StartedTo.HasValue) query = query.Where(booking => booking.Started <= request.StartedTo.Value);
+            if (request.MinStartKm.HasValue) query = query.Where(booking => booking.StartKm >= request.MinStartKm.Value);
+            if (request.MaxStartKm.HasValue) query = query.Where(booking => booking.StartKm <= request.MaxStartKm.Value);
+            if (request.IsActive.HasValue)
+            {
+                var now = System.DateTime.UtcNow;
+                query = request.IsActive.Value
+                    ? query.Where(booking => booking.Started <= now && booking.Finished > now)
+                    : query.Where(booking => booking.Finished <= now || booking.Started > now);
+            }
+
+            result.Value = await query
                 .AsNoTracking()
                 .OrderBy(item => item.Id)
                 .Select(item => new BookingListItemDto

@@ -29,11 +29,9 @@ namespace KooliProjekt.WebAPI.Controllers
             return Result(result);
         }
 
-        [HttpGet("list/{page:int}/{pageSize:int}")]
         [HttpGet("list")]
-        public async Task<IActionResult> List(int page = 1, int pageSize = 10, CancellationToken cancellationToken = default)
+        public async Task<IActionResult> List([FromQuery] ListCarModelsQuery query, CancellationToken cancellationToken = default)
         {
-            var query = new ListCarModelsQuery { Page = page, PageSize = pageSize };
             var result = await _mediator.Send(query, cancellationToken);
 
             return Result(result);

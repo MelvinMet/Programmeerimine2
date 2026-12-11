@@ -20,8 +20,8 @@ namespace KooliProjekt.WebAPI.Controllers
             => Result(await _mediator.Send(command, token));
 
         [HttpGet("available-cars")]
-        public async Task<IActionResult> AvailableCars(CancellationToken token = default)
-            => Result(await _mediator.Send(new AvailableCarsQuery(), token));
+        public async Task<IActionResult> AvailableCars([FromQuery] AvailableCarsQuery query, CancellationToken token = default)
+            => Result(await _mediator.Send(query, token));
 
         [HttpPost("rentals")]
         public async Task<IActionResult> RentCar([FromBody] RentCarCommand command, CancellationToken token = default)
@@ -32,11 +32,11 @@ namespace KooliProjekt.WebAPI.Controllers
             => Result(await _mediator.Send(command, token));
 
         [HttpGet("my-rentals")]
-        public async Task<IActionResult> MyRentals(CancellationToken token = default)
-            => Result(await _mediator.Send(new MyBookingsQuery(), token));
+        public async Task<IActionResult> MyRentals([FromQuery] MyBookingsQuery query, CancellationToken token = default)
+            => Result(await _mediator.Send(query, token));
 
         [HttpGet("my-invoices")]
-        public async Task<IActionResult> MyInvoices(CancellationToken token = default)
-            => Result(await _mediator.Send(new MyInvoicesQuery(), token));
+        public async Task<IActionResult> MyInvoices([FromQuery] MyInvoicesQuery query, CancellationToken token = default)
+            => Result(await _mediator.Send(query, token));
     }
 }

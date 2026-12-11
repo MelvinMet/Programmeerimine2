@@ -22,7 +22,20 @@ namespace KooliProjekt.Application.Features.Invoices
         public async Task<OperationResult<PagedResult<InvoiceListItemDto>>> Handle(ListInvoicesQuery request, CancellationToken cancellationToken)
         {
             var result = new OperationResult<PagedResult<InvoiceListItemDto>>();
-            result.Value = await _dbContext.Invoices
+            result.Value = PagedResult<InvoiceListItemDto>.Empty(request.PageSize);
+            if ((request.UserId.HasValue && request.UserId <= 0) ||
+                (request.InvoiceDateFrom.HasValue && request.InvoiceDateTo.HasValue && request.InvoiceDateFrom > request.InvoiceDateTo) ||
+                (request.DueDateFrom.HasValue && request.DueDateTo.HasValue && request.DueDateFrom > request.DueDateTo)) return result;
+
+            var query = _dbContext.Invoices.AsQueryable();
+            if (request.UserId.HasValue) query = query.Where(invoice => invoice.UserId == request.UserId.Value);
+            if (request.InvoiceDateFrom.HasValue) query = query.Where(invoice => invoice.InvoiceDate >= request.InvoiceDateFrom.Value);
+            if (request.InvoiceDateTo.HasValue) query = query.Where(invoice => invoice.InvoiceDate <= request.InvoiceDateTo.Value);
+            if (request.DueDateFrom.HasValue) query = query.Where(invoice => invoice.DueDate >= request.DueDateFrom.Value);
+            if (request.DueDateTo.HasValue) query = query.Where(invoice => invoice.DueDate <= request.DueDateTo.Value);
+            if (request.IsPaid.HasValue) query = query.Where(invoice => invoice.IsPaid == request.IsPaid.Value);
+
+            result.Value = await query
                 .AsNoTracking()
                 .OrderBy(item => item.Id)
                 .Select(item => new InvoiceListItemDto

@@ -18,9 +18,29 @@ namespace KooliProjekt.Application.Features.Public
         public string Phone { get; set; }
         public string Email { get; set; }
     }
-    public class AvailableCarsQuery : IRequest<OperationResult<CarListItemDto[]>> { }
-    public class MyBookingsQuery : IRequest<OperationResult<BookingDto[]>> { }
-    public class MyInvoicesQuery : IRequest<OperationResult<MyInvoiceDto[]>> { }
+    public class AvailableCarsQuery : IRequest<OperationResult<CarListItemDto[]>>
+    {
+        public string RegistrationNo { get; set; }
+        public string ModelName { get; set; }
+        public string ManufacturerName { get; set; }
+        public decimal? MinKmRate { get; set; }
+        public decimal? MaxKmRate { get; set; }
+        public decimal? MinHourlyRate { get; set; }
+        public decimal? MaxHourlyRate { get; set; }
+    }
+    public class MyBookingsQuery : IRequest<OperationResult<BookingDto[]>>
+    {
+        public int? CarId { get; set; }
+        public DateTime? StartedFrom { get; set; }
+        public DateTime? StartedTo { get; set; }
+        public bool? IsActive { get; set; }
+    }
+    public class MyInvoicesQuery : IRequest<OperationResult<MyInvoiceDto[]>>
+    {
+        public DateTime? InvoiceDateFrom { get; set; }
+        public DateTime? InvoiceDateTo { get; set; }
+        public bool? IsPaid { get; set; }
+    }
     public class RentCarCommand : IRequest<OperationResult<int>>
     {
         public int CarId { get; set; }
@@ -75,8 +95,19 @@ namespace KooliProjekt.Application.Features.Public
         public AvailableCarsQueryHandler(ApplicationDbContext db) { _db = db; }
         public async Task<OperationResult<CarListItemDto[]>> Handle(AvailableCarsQuery request, CancellationToken token)
         {
+            if ((request.MinKmRate.HasValue && request.MaxKmRate.HasValue && request.MinKmRate > request.MaxKmRate) ||
+                (request.MinHourlyRate.HasValue && request.MaxHourlyRate.HasValue && request.MinHourlyRate > request.MaxHourlyRate))
+                return new OperationResult<CarListItemDto[]>(Array.Empty<CarListItemDto>());
             var now = DateTime.UtcNow;
-            var cars = await _db.Cars.AsNoTracking().Where(c => !c.Bookings.Any(b => b.Started <= now && b.Finished > now))
+            var query = _db.Cars.AsNoTracking().Where(c => !c.Bookings.Any(b => b.Started <= now && b.Finished > now));
+            if (!string.IsNullOrWhiteSpace(request.RegistrationNo)) query = query.Where(c => c.RegistrationNo.Contains(request.RegistrationNo.Trim()));
+            if (!string.IsNullOrWhiteSpace(request.ModelName)) query = query.Where(c => c.CarModel.Name.Contains(request.ModelName.Trim()));
+            if (!string.IsNullOrWhiteSpace(request.ManufacturerName)) query = query.Where(c => c.CarModel.CarManufacturer.Name.Contains(request.ManufacturerName.Trim()));
+            if (request.MinKmRate.HasValue) query = query.Where(c => c.CarModel.KmRate >= request.MinKmRate.Value);
+            if (request.MaxKmRate.HasValue) query = query.Where(c => c.CarModel.KmRate <= request.MaxKmRate.Value);
+            if (request.MinHourlyRate.HasValue) query = query.Where(c => c.CarModel.HourlyRate >= request.MinHourlyRate.Value);
+            if (request.MaxHourlyRate.HasValue) query = query.Where(c => c.CarModel.HourlyRate <= request.MaxHourlyRate.Value);
+            var cars = await query
                 .OrderBy(c => c.Id).Select(c => new CarListItemDto { Id = c.Id, RegistrationNo = c.RegistrationNo, ModelName = c.CarModel.Name, ManufacturerName = c.CarModel.CarManufacturer.Name }).ToArrayAsync(token);
             return new OperationResult<CarListItemDto[]>(cars);
         }
@@ -89,7 +120,21 @@ namespace KooliProjekt.Application.Features.Public
         public async Task<OperationResult<BookingDto[]>> Handle(MyBookingsQuery request, CancellationToken token)
         {
             var id = _user.UserId();
-            var rows = id == null ? Array.Empty<BookingDto>() : await _db.Bookings.AsNoTracking().Where(b => b.UserId == id)
+            if ((request.CarId.HasValue && request.CarId <= 0) ||
+                (request.StartedFrom.HasValue && request.StartedTo.HasValue && request.StartedFrom > request.StartedTo))
+                return new OperationResult<BookingDto[]>(Array.Empty<BookingDto>());
+            var query = _db.Bookings.AsNoTracking().Where(b => b.UserId == id);
+            if (request.CarId.HasValue) query = query.Where(b => b.CarId == request.CarId.Value);
+            if (request.StartedFrom.HasValue) query = query.Where(b => b.Started >= request.StartedFrom.Value);
+            if (request.StartedTo.HasValue) query = query.Where(b => b.Started <= request.StartedTo.Value);
+            if (request.IsActive.HasValue)
+            {
+                var now = DateTime.UtcNow;
+                query = request.IsActive.Value
+                    ? query.Where(b => b.Started <= now && b.Finished > now)
+                    : query.Where(b => b.Finished <= now || b.Started > now);
+            }
+            var rows = id == null ? Array.Empty<BookingDto>() : await query
                 .OrderByDescending(b => b.Started).Select(b => new BookingDto { Id = b.Id, Started = b.Started, Finished = b.Finished, RegistrationNo = b.Car.RegistrationNo, CarId = b.CarId, UserId = b.UserId, StartKm = b.StartKm, FinishKm = b.FinishKm, KmRate = b.KmRate, HourlyRate = b.HourlyRate }).ToArrayAsync(token);
             return new OperationResult<BookingDto[]>(rows);
         }
@@ -102,7 +147,13 @@ namespace KooliProjekt.Application.Features.Public
         public async Task<OperationResult<MyInvoiceDto[]>> Handle(MyInvoicesQuery request, CancellationToken token)
         {
             var id = _user.UserId();
-            var rows = id == null ? Array.Empty<MyInvoiceDto>() : await _db.Invoices.AsNoTracking().Where(i => i.UserId == id).OrderByDescending(i => i.InvoiceDate)
+            if (request.InvoiceDateFrom.HasValue && request.InvoiceDateTo.HasValue && request.InvoiceDateFrom > request.InvoiceDateTo)
+                return new OperationResult<MyInvoiceDto[]>(Array.Empty<MyInvoiceDto>());
+            var query = _db.Invoices.AsNoTracking().Where(i => i.UserId == id);
+            if (request.InvoiceDateFrom.HasValue) query = query.Where(i => i.InvoiceDate >= request.InvoiceDateFrom.Value);
+            if (request.InvoiceDateTo.HasValue) query = query.Where(i => i.InvoiceDate <= request.InvoiceDateTo.Value);
+            if (request.IsPaid.HasValue) query = query.Where(i => i.IsPaid == request.IsPaid.Value);
+            var rows = id == null ? Array.Empty<MyInvoiceDto>() : await query.OrderByDescending(i => i.InvoiceDate)
                 .Select(i => new MyInvoiceDto { Id = i.Id, InvoiceDate = i.InvoiceDate, DueDate = i.DueDate, IsPaid = i.IsPaid }).ToArrayAsync(token);
             return new OperationResult<MyInvoiceDto[]>(rows);
         }
