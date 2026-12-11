@@ -2,6 +2,7 @@ using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using KooliProjekt.Application.Data;
+using KooliProjekt.Application.Data.Repositories;
 using KooliProjekt.Application.Dto;
 using KooliProjekt.Application.Infrastructure.Paging;
 using KooliProjekt.Application.Infrastructure.Results;
@@ -12,17 +13,17 @@ namespace KooliProjekt.Application.Features.Bookings
 {
     public class ListBookingsQueryHandler : IRequestHandler<ListBookingsQuery, OperationResult<PagedResult<BookingListItemDto>>>
     {
-        private readonly ApplicationDbContext _dbContext;
+        private readonly IBaseRepository<Booking> _repository;
 
-        public ListBookingsQueryHandler(ApplicationDbContext dbContext)
+        public ListBookingsQueryHandler(IBaseRepository<Booking> repository)
         {
-            _dbContext = dbContext;
+            _repository = repository;
         }
 
         public async Task<OperationResult<PagedResult<BookingListItemDto>>> Handle(ListBookingsQuery request, CancellationToken cancellationToken)
         {
             var result = new OperationResult<PagedResult<BookingListItemDto>>();
-            result.Value = await _dbContext.Bookings
+            result.Value = await _repository.Query()
                 .AsNoTracking()
                 .OrderBy(item => item.Id)
                 .Select(item => new BookingListItemDto

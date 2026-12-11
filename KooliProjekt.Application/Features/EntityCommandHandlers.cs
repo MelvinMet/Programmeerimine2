@@ -1,11 +1,8 @@
-using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
-using KooliProjekt.Application.Behaviors;
-using KooliProjekt.Application.Data;
+using KooliProjekt.Application.Data.Repositories;
 using KooliProjekt.Application.Infrastructure.Results;
 using MediatR;
-using Microsoft.EntityFrameworkCore;
 
 namespace KooliProjekt.Application.Features
 {
@@ -13,16 +10,17 @@ namespace KooliProjekt.Application.Features
         where TCommand : IRequest<OperationResult>
         where TEntity : class, new()
     {
-        private readonly ApplicationDbContext _dbContext;
+        private readonly IBaseRepository<TEntity> _repository;
+        private readonly IUnitOfWork _unitOfWork;
 
-        protected SaveEntityCommandHandler(ApplicationDbContext dbContext) => _dbContext = dbContext;
+        protected SaveEntityCommandHandler(IBaseRepository<TEntity> repository, IUnitOfWork unitOfWork) { _repository = repository; _unitOfWork = unitOfWork; }
 
         protected abstract int GetId(TCommand command);
 
         public async Task<OperationResult> Handle(TCommand request, CancellationToken cancellationToken)
         {
             var id = GetId(request);
-            var entity = id == 0 ? new TEntity() : await _dbContext.Set<TEntity>().FindAsync(new object[] { id }, cancellationToken);
+            var entity = id == 0 ? new TEntity() : await _repository.GetByIdAsync(id, cancellationToken);
             if (entity == null)
             {
                 return new OperationResult().AddPropertyError("Id", $"Cannot find {typeof(TEntity).Name} with ID {id}");
@@ -30,11 +28,11 @@ namespace KooliProjekt.Application.Features
 
             if (id == 0)
             {
-                _dbContext.Set<TEntity>().Add(entity);
+                await _repository.AddAsync(entity, cancellationToken);
             }
 
-            _dbContext.Entry(entity).CurrentValues.SetValues(request);
-            await _dbContext.SaveChangesAsync(cancellationToken);
+            _repository.SetValues(entity, request);
+            await _unitOfWork.SaveChangesAsync(cancellationToken);
             return new OperationResult();
         }
     }
@@ -43,17 +41,17 @@ namespace KooliProjekt.Application.Features
         where TCommand : IRequest<OperationResult>
         where TEntity : class
     {
-        private readonly ApplicationDbContext _dbContext;
+        private readonly IBaseRepository<TEntity> _repository;
+        private readonly IUnitOfWork _unitOfWork;
 
-        protected DeleteEntityCommandHandler(ApplicationDbContext dbContext) => _dbContext = dbContext;
+        protected DeleteEntityCommandHandler(IBaseRepository<TEntity> repository, IUnitOfWork unitOfWork) { _repository = repository; _unitOfWork = unitOfWork; }
 
         protected abstract int GetId(TCommand command);
 
         public async Task<OperationResult> Handle(TCommand request, CancellationToken cancellationToken)
         {
-            await _dbContext.Set<TEntity>()
-                .Where(entity => EF.Property<int>(entity, "Id") == GetId(request))
-                .ExecuteDeleteAsync(cancellationToken);
+            await _repository.DeleteAsync(GetId(request), cancellationToken);
+            await _unitOfWork.SaveChangesAsync(cancellationToken);
             return new OperationResult();
         }
     }

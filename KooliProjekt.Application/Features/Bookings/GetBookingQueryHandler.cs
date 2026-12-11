@@ -2,6 +2,7 @@ using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using KooliProjekt.Application.Data;
+using KooliProjekt.Application.Data.Repositories;
 using KooliProjekt.Application.Dto;
 using KooliProjekt.Application.Infrastructure.Results;
 using MediatR;
@@ -11,17 +12,17 @@ namespace KooliProjekt.Application.Features.Bookings
 {
     public class GetBookingQueryHandler : IRequestHandler<GetBookingQuery, OperationResult<BookingDto>>
     {
-        private readonly ApplicationDbContext _dbContext;
+        private readonly IBaseRepository<Booking> _repository;
 
-        public GetBookingQueryHandler(ApplicationDbContext dbContext)
+        public GetBookingQueryHandler(IBaseRepository<Booking> repository)
         {
-            _dbContext = dbContext;
+            _repository = repository;
         }
 
         public async Task<OperationResult<BookingDto>> Handle(GetBookingQuery request, CancellationToken cancellationToken)
         {
             var result = new OperationResult<BookingDto>();
-            result.Value = await _dbContext.Bookings
+            result.Value = await _repository.Query()
                 .AsNoTracking()
                 .Where(item => item.Id == request.Id)
                 .Select(item => new BookingDto

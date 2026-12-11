@@ -2,6 +2,7 @@ using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using KooliProjekt.Application.Data;
+using KooliProjekt.Application.Data.Repositories;
 using KooliProjekt.Application.Dto;
 using KooliProjekt.Application.Infrastructure.Paging;
 using KooliProjekt.Application.Infrastructure.Results;
@@ -12,17 +13,17 @@ namespace KooliProjekt.Application.Features.CarModels
 {
     public class ListCarModelsQueryHandler : IRequestHandler<ListCarModelsQuery, OperationResult<PagedResult<CarModelListItemDto>>>
     {
-        private readonly ApplicationDbContext _dbContext;
+        private readonly IBaseRepository<CarModel> _repository;
 
-        public ListCarModelsQueryHandler(ApplicationDbContext dbContext)
+        public ListCarModelsQueryHandler(IBaseRepository<CarModel> repository)
         {
-            _dbContext = dbContext;
+            _repository = repository;
         }
 
         public async Task<OperationResult<PagedResult<CarModelListItemDto>>> Handle(ListCarModelsQuery request, CancellationToken cancellationToken)
         {
             var result = new OperationResult<PagedResult<CarModelListItemDto>>();
-            result.Value = await _dbContext.CarModels
+            result.Value = await _repository.Query()
                 .AsNoTracking()
                 .OrderBy(item => item.Id)
                 .Select(item => new CarModelListItemDto

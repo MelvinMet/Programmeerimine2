@@ -1,6 +1,7 @@
 using System;
 using KooliProjekt.Application.Behaviors;
 using KooliProjekt.Application.Data;
+using KooliProjekt.Application.Data.Repositories;
 using KooliProjekt.Application.Infrastructure.Results;
 using MediatR;
 
@@ -20,13 +21,13 @@ namespace KooliProjekt.Application.Features.Bookings
     }
     public class SaveBookingCommandHandler : KooliProjekt.Application.Features.SaveEntityCommandHandler<SaveBookingCommand, Booking>
     {
-        public SaveBookingCommandHandler(ApplicationDbContext db) : base(db) { }
+        public SaveBookingCommandHandler(IBaseRepository<Booking> repository, IUnitOfWork unitOfWork) : base(repository, unitOfWork) { }
         protected override int GetId(SaveBookingCommand command) => command.Id;
     }
     public class DeleteBookingCommand : IRequest<OperationResult>, ITransactional { public int Id { get; set; } }
     public class DeleteBookingCommandHandler : KooliProjekt.Application.Features.DeleteEntityCommandHandler<DeleteBookingCommand, Booking>
     {
-        public DeleteBookingCommandHandler(ApplicationDbContext db) : base(db) { }
+        public DeleteBookingCommandHandler(IBaseRepository<Booking> repository, IUnitOfWork unitOfWork) : base(repository, unitOfWork) { }
         protected override int GetId(DeleteBookingCommand command) => command.Id;
     }
 }
