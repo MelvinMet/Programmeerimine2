@@ -1,4 +1,6 @@
+using System;
 using System.IO;
+using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using KooliProjekt.Application.Data;
@@ -48,7 +50,13 @@ namespace KooliProjekt.Application.Features.Cars
         public async Task<OperationResult<System.Collections.Generic.IReadOnlyList<string>>> Handle(ListFilesQuery request, CancellationToken ct)
         {
             var result = new OperationResult<System.Collections.Generic.IReadOnlyList<string>>();
-            if (await _db.Cars.AnyAsync(x => x.Id == request.Id, ct)) result.Value = await _files.List(AddFileCommandHandler.Store(request.Id), ct);
+            if (request.Id <= 0 || !await _db.Cars.AnyAsync(x => x.Id == request.Id, ct)) return result;
+
+            var files = await _files.List(AddFileCommandHandler.Store(request.Id), ct);
+            var name = request.FileName?.Trim();
+            result.Value = string.IsNullOrEmpty(name)
+                ? files
+                : files.Where(file => file.Contains(name, StringComparison.OrdinalIgnoreCase)).ToArray();
             return result;
         }
     }

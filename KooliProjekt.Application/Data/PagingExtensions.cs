@@ -24,7 +24,7 @@ namespace KooliProjekt.Application.Data
             };
             result.PageCount = (int)Math.Ceiling((double)result.RowCount / pageSize);
 
-            // Avoid offset overflow; pages beyond the last page contain no results.
+
             var skip = ((long)page - 1) * pageSize;
             if (skip < result.RowCount)
             {

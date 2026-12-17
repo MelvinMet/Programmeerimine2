@@ -56,8 +56,11 @@ namespace KooliProjekt.WebAPI.Controllers
         }
 
         [HttpGet("{id:int}/files")]
-        public async Task<IActionResult> ListFiles(int id, CancellationToken cancellationToken = default)
-            => Result(await _mediator.Send(new ListFilesQuery { Id = id }, cancellationToken));
+        public async Task<IActionResult> ListFiles(int id, [FromQuery] ListFilesQuery query, CancellationToken cancellationToken = default)
+        {
+            query.Id = id;
+            return Result(await _mediator.Send(query, cancellationToken));
+        }
 
         [HttpGet("{id:int}/files/{fileName}")]
         public async Task<IActionResult> GetFile(int id, string fileName, CancellationToken cancellationToken = default)

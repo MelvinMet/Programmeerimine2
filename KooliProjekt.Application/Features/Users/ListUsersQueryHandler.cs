@@ -23,9 +23,11 @@ namespace KooliProjekt.Application.Features.Users
         {
             var result = new OperationResult<PagedResult<UserListItemDto>>();
             result.Value = PagedResult<UserListItemDto>.Empty(request.PageSize);
-            if (request.PageSize < 0) return result;
+            if (request.Id <= 0) return result;
 
             var query = _dbContext.Users.AsQueryable();
+            if (request.Id.HasValue) query = query.Where(item => item.Id == request.Id.Value);
+            if (request.HasBookings.HasValue) query = query.Where(item => item.Bookings.Any() == request.HasBookings.Value);
             if (!string.IsNullOrWhiteSpace(request.Name))
             {
                 var name = request.Name.Trim();

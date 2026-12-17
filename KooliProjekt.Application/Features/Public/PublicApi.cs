@@ -120,13 +120,14 @@ namespace KooliProjekt.Application.Features.Public
         public async Task<OperationResult<BookingDto[]>> Handle(MyBookingsQuery request, CancellationToken token)
         {
             var id = _user.UserId();
+            var startedTo = DateFilter.InclusiveEnd(request.StartedTo);
             if ((request.CarId.HasValue && request.CarId <= 0) ||
-                (request.StartedFrom.HasValue && request.StartedTo.HasValue && request.StartedFrom > request.StartedTo))
+                (request.StartedFrom.HasValue && startedTo.HasValue && request.StartedFrom > startedTo))
                 return new OperationResult<BookingDto[]>(Array.Empty<BookingDto>());
             var query = _db.Bookings.AsNoTracking().Where(b => b.UserId == id);
             if (request.CarId.HasValue) query = query.Where(b => b.CarId == request.CarId.Value);
             if (request.StartedFrom.HasValue) query = query.Where(b => b.Started >= request.StartedFrom.Value);
-            if (request.StartedTo.HasValue) query = query.Where(b => b.Started <= request.StartedTo.Value);
+            if (startedTo.HasValue) query = query.Where(b => b.Started <= startedTo.Value);
             if (request.IsActive.HasValue)
             {
                 var now = DateTime.UtcNow;
@@ -147,11 +148,12 @@ namespace KooliProjekt.Application.Features.Public
         public async Task<OperationResult<MyInvoiceDto[]>> Handle(MyInvoicesQuery request, CancellationToken token)
         {
             var id = _user.UserId();
-            if (request.InvoiceDateFrom.HasValue && request.InvoiceDateTo.HasValue && request.InvoiceDateFrom > request.InvoiceDateTo)
+            var invoiceDateTo = DateFilter.InclusiveEnd(request.InvoiceDateTo);
+            if (request.InvoiceDateFrom.HasValue && invoiceDateTo.HasValue && request.InvoiceDateFrom > invoiceDateTo)
                 return new OperationResult<MyInvoiceDto[]>(Array.Empty<MyInvoiceDto>());
             var query = _db.Invoices.AsNoTracking().Where(i => i.UserId == id);
             if (request.InvoiceDateFrom.HasValue) query = query.Where(i => i.InvoiceDate >= request.InvoiceDateFrom.Value);
-            if (request.InvoiceDateTo.HasValue) query = query.Where(i => i.InvoiceDate <= request.InvoiceDateTo.Value);
+            if (invoiceDateTo.HasValue) query = query.Where(i => i.InvoiceDate <= invoiceDateTo.Value);
             if (request.IsPaid.HasValue) query = query.Where(i => i.IsPaid == request.IsPaid.Value);
             var rows = id == null ? Array.Empty<MyInvoiceDto>() : await query.OrderByDescending(i => i.InvoiceDate)
                 .Select(i => new MyInvoiceDto { Id = i.Id, InvoiceDate = i.InvoiceDate, DueDate = i.DueDate, IsPaid = i.IsPaid }).ToArrayAsync(token);

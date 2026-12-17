@@ -4,5 +4,9 @@ using MediatR;
 
 namespace KooliProjekt.Application.Features.Cars
 {
-    public class ListFilesQuery : IRequest<OperationResult<IReadOnlyList<string>>> { public int Id { get; set; } }
+    public class ListFilesQuery : IRequest<OperationResult<IReadOnlyList<string>>>
+    {
+        public int Id { get; set; }
+        public string FileName { get; set; }
+    }
 }

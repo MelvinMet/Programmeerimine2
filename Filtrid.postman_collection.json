@@ -1,0 +1,1154 @@
+{
+  "info": {
+    "name": "KooliProjekt – loendite filtrid",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Käivita kogu värske SeedData andmebaasiga. Esimene päring logib sisse. Oodatavad ID-d on saadud SQL Serverist."
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5086/api"
+    }
+  ],
+  "item": [
+    {
+      "name": "Logi sisse",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/Authentication/authenticate",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"userName\":\"klient01@example.com\",\"password\":\"DemoPassword123!\"}"
+        }
+      }
+    },
+    {
+      "name": "Cars RegistrationNo=100",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/Cars/list?PageSize=100&RegistrationNo=100",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Cars ModelName=roll",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/Cars/list?PageSize=100&ModelName=roll",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Cars ManufacturerName=Toy",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/Cars/list?PageSize=100&ManufacturerName=Toy",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Cars MinKmRate=0.30",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/Cars/list?PageSize=100&MinKmRate=0.30",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Cars MaxKmRate=0.30",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/Cars/list?PageSize=100&MaxKmRate=0.30",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Cars MinHourlyRate=9",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/Cars/list?PageSize=100&MinHourlyRate=9",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Cars MaxHourlyRate=9",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/Cars/list?PageSize=100&MaxHourlyRate=9",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Cars MinKmRate=1&MaxKmRate=0",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/Cars/list?PageSize=100&MinKmRate=1&MaxKmRate=0",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Cars IsAvailable=false",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/Cars/list?PageSize=100&IsAvailable=false",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Cars IsAvailable=true",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/Cars/list?PageSize=100&IsAvailable=true",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Public/available-cars RegistrationNo=100",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/Public/available-cars?RegistrationNo=100",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Public/available-cars ModelName=roll",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/Public/available-cars?ModelName=roll",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Public/available-cars ManufacturerName=Toy",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/Public/available-cars?ManufacturerName=Toy",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Public/available-cars MinKmRate=0.30",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/Public/available-cars?MinKmRate=0.30",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Public/available-cars MaxKmRate=0.30",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/Public/available-cars?MaxKmRate=0.30",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Public/available-cars MinHourlyRate=9",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/Public/available-cars?MinHourlyRate=9",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Public/available-cars MaxHourlyRate=9",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/Public/available-cars?MaxHourlyRate=9",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Public/available-cars MinKmRate=1&MaxKmRate=0",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/Public/available-cars?MinKmRate=1&MaxKmRate=0",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "CarModels Name=Golf",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/CarModels/list?PageSize=100&Name=Golf",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "CarModels CarManufacturerId=1",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/CarModels/list?PageSize=100&CarManufacturerId=1",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "CarModels MinKmRate=0.30",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/CarModels/list?PageSize=100&MinKmRate=0.30",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "CarModels MaxKmRate=0.30",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/CarModels/list?PageSize=100&MaxKmRate=0.30",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "CarModels MinHourlyRate=9",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/CarModels/list?PageSize=100&MinHourlyRate=9",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "CarModels MaxHourlyRate=9",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/CarModels/list?PageSize=100&MaxHourlyRate=9",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "CarModels MinKmRate=1&MaxKmRate=0",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/CarModels/list?PageSize=100&MinKmRate=1&MaxKmRate=0",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "CarManufacturers Id=2",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/CarManufacturers/list?PageSize=100&Id=2",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "CarManufacturers Id=0",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/CarManufacturers/list?PageSize=100&Id=0",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "CarManufacturers Name=Toy",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/CarManufacturers/list?PageSize=100&Name=Toy",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "CarManufacturers HasModels=false",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/CarManufacturers/list?PageSize=100&HasModels=false",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "CarManufacturers HasModels=true",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/CarManufacturers/list?PageSize=100&HasModels=true",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Users Id=3",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/Users/list?PageSize=100&Id=3",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Users Id=0",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/Users/list?PageSize=100&Id=0",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Users Name=Demo",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/Users/list?PageSize=100&Name=Demo",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Users Email=klient02",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/Users/list?PageSize=100&Email=klient02",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Users Phone=00003",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/Users/list?PageSize=100&Phone=00003",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Users HasBookings=false",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/Users/list?PageSize=100&HasBookings=false",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Users HasBookings=true",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/Users/list?PageSize=100&HasBookings=true",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Users IsAdmin=true",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/Users/list?PageSize=100&IsAdmin=true",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Bookings CarId=2",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/Bookings/list?PageSize=100&CarId=2",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Bookings StartedFrom=2026-01-02",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/Bookings/list?PageSize=100&StartedFrom=2026-01-02",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Bookings StartedTo=2026-01-01",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/Bookings/list?PageSize=100&StartedTo=2026-01-01",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Bookings IsActive=true",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/Bookings/list?PageSize=100&IsActive=true",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Bookings IsActive=false",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/Bookings/list?PageSize=100&IsActive=false",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Bookings StartedFrom=2026-02-01&StartedTo=2026-01-01",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/Bookings/list?PageSize=100&StartedFrom=2026-02-01&StartedTo=2026-01-01",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Bookings UserId=1",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/Bookings/list?PageSize=100&UserId=1",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Bookings MinStartKm=12850",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/Bookings/list?PageSize=100&MinStartKm=12850",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Bookings MaxStartKm=12850",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/Bookings/list?PageSize=100&MaxStartKm=12850",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Public/my-rentals CarId=2",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/Public/my-rentals?CarId=2",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Public/my-rentals StartedFrom=2026-01-02",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/Public/my-rentals?StartedFrom=2026-01-02",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Public/my-rentals StartedTo=2026-01-01",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/Public/my-rentals?StartedTo=2026-01-01",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Public/my-rentals IsActive=true",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/Public/my-rentals?IsActive=true",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Public/my-rentals IsActive=false",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/Public/my-rentals?IsActive=false",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Public/my-rentals StartedFrom=2026-02-01&StartedTo=2026-01-01",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/Public/my-rentals?StartedFrom=2026-02-01&StartedTo=2026-01-01",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Invoices InvoiceDateFrom=2026-01-03",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/Invoices/list?PageSize=100&InvoiceDateFrom=2026-01-03",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Invoices InvoiceDateTo=2026-01-02",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/Invoices/list?PageSize=100&InvoiceDateTo=2026-01-02",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Invoices InvoiceDateTo=2026-01-01",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/Invoices/list?PageSize=100&InvoiceDateTo=2026-01-01",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Invoices IsPaid=false",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/Invoices/list?PageSize=100&IsPaid=false",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Invoices IsPaid=true",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/Invoices/list?PageSize=100&IsPaid=true",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Invoices InvoiceDateFrom=2026-02-01&InvoiceDateTo=2026-01-01",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/Invoices/list?PageSize=100&InvoiceDateFrom=2026-02-01&InvoiceDateTo=2026-01-01",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Invoices UserId=2",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/Invoices/list?PageSize=100&UserId=2",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Invoices DueDateFrom=2026-01-17",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/Invoices/list?PageSize=100&DueDateFrom=2026-01-17",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Invoices DueDateTo=2026-01-16",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/Invoices/list?PageSize=100&DueDateTo=2026-01-16",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Public/my-invoices InvoiceDateFrom=2026-01-03",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/Public/my-invoices?InvoiceDateFrom=2026-01-03",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Public/my-invoices InvoiceDateTo=2026-01-02",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/Public/my-invoices?InvoiceDateTo=2026-01-02",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Public/my-invoices InvoiceDateTo=2026-01-01",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/Public/my-invoices?InvoiceDateTo=2026-01-01",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Public/my-invoices IsPaid=false",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/Public/my-invoices?IsPaid=false",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Public/my-invoices IsPaid=true",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/Public/my-invoices?IsPaid=true",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Public/my-invoices InvoiceDateFrom=2026-02-01&InvoiceDateTo=2026-01-01",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/Public/my-invoices?InvoiceDateFrom=2026-02-01&InvoiceDateTo=2026-01-01",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "InvoiceLines BookingId=3",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/InvoiceLines/list?PageSize=100&BookingId=3",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "InvoiceLines LineItem=xyz",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/InvoiceLines/list?PageSize=100&LineItem=xyz",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "InvoiceLines Unit=h",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/InvoiceLines/list?PageSize=100&Unit=h",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "InvoiceLines MinPrice=30",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/InvoiceLines/list?PageSize=100&MinPrice=30",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "InvoiceLines MaxPrice=30",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/InvoiceLines/list?PageSize=100&MaxPrice=30",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "InvoiceLines MinTotal=30",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/InvoiceLines/list?PageSize=100&MinTotal=30",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "InvoiceLines MaxTotal=30",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/InvoiceLines/list?PageSize=100&MaxTotal=30",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "InvoiceLines MinTotal=30&MaxTotal=20",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/InvoiceLines/list?PageSize=100&MinTotal=30&MaxTotal=20",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Autofailid",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/Cars/1/files",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Failinime osa",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/Cars/1/files?FileName=FRONT",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      }
+    }
+  ],
+  "event": [
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "const expected = {",
+          "  \"Cars RegistrationNo=100\": [1],",
+          "  \"Cars ModelName=roll\": [1],",
+          "  \"Cars ManufacturerName=Toy\": [1],",
+          "  \"Cars MinKmRate=0.30\": [3,4,5,8,9,10,13,14,15,18,19,20,23,24,25,28,29,30,33,34,35],",
+          "  \"Cars MaxKmRate=0.30\": [1,2,3,6,7,8,11,12,13,16,17,18,21,22,23,26,27,28,31,32,33],",
+          "  \"Cars MinHourlyRate=9\": [3,4,5,6,9,10,11,12,15,16,17,18,21,22,23,24,27,28,29,30,33,34,35],",
+          "  \"Cars MaxHourlyRate=9\": [1,2,3,7,8,9,13,14,15,19,20,21,25,26,27,31,32,33],",
+          "  \"Cars MinKmRate=1&MaxKmRate=0\": [],",
+          "  \"Cars IsAvailable=false\": [],",
+          "  \"Cars IsAvailable=true\": [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35],",
+          "  \"Public/available-cars RegistrationNo=100\": [1],",
+          "  \"Public/available-cars ModelName=roll\": [1],",
+          "  \"Public/available-cars ManufacturerName=Toy\": [1],",
+          "  \"Public/available-cars MinKmRate=0.30\": [3,4,5,8,9,10,13,14,15,18,19,20,23,24,25,28,29,30,33,34,35],",
+          "  \"Public/available-cars MaxKmRate=0.30\": [1,2,3,6,7,8,11,12,13,16,17,18,21,22,23,26,27,28,31,32,33],",
+          "  \"Public/available-cars MinHourlyRate=9\": [3,4,5,6,9,10,11,12,15,16,17,18,21,22,23,24,27,28,29,30,33,34,35],",
+          "  \"Public/available-cars MaxHourlyRate=9\": [1,2,3,7,8,9,13,14,15,19,20,21,25,26,27,31,32,33],",
+          "  \"Public/available-cars MinKmRate=1&MaxKmRate=0\": [],",
+          "  \"CarModels Name=Golf\": [2],",
+          "  \"CarModels CarManufacturerId=1\": [1],",
+          "  \"CarModels MinKmRate=0.30\": [3,4,5,8,9,10,13,14,15,18,19,20,23,24,25,28,29,30,33,34,35],",
+          "  \"CarModels MaxKmRate=0.30\": [1,2,3,6,7,8,11,12,13,16,17,18,21,22,23,26,27,28,31,32,33],",
+          "  \"CarModels MinHourlyRate=9\": [3,4,5,6,9,10,11,12,15,16,17,18,21,22,23,24,27,28,29,30,33,34,35],",
+          "  \"CarModels MaxHourlyRate=9\": [1,2,3,7,8,9,13,14,15,19,20,21,25,26,27,31,32,33],",
+          "  \"CarModels MinKmRate=1&MaxKmRate=0\": [],",
+          "  \"CarManufacturers Id=2\": [2],",
+          "  \"CarManufacturers Id=0\": [],",
+          "  \"CarManufacturers Name=Toy\": [1],",
+          "  \"CarManufacturers HasModels=false\": [],",
+          "  \"CarManufacturers HasModels=true\": [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35],",
+          "  \"Users Id=3\": [3],",
+          "  \"Users Id=0\": [],",
+          "  \"Users Name=Demo\": [36,37],",
+          "  \"Users Email=klient02\": [2],",
+          "  \"Users Phone=00003\": [4],",
+          "  \"Users HasBookings=false\": [36,37],",
+          "  \"Users HasBookings=true\": [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35],",
+          "  \"Users IsAdmin=true\": [1,36],",
+          "  \"Bookings CarId=2\": [2],",
+          "  \"Bookings StartedFrom=2026-01-02\": [2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35],",
+          "  \"Bookings StartedTo=2026-01-01\": [1],",
+          "  \"Bookings IsActive=true\": [],",
+          "  \"Bookings IsActive=false\": [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35],",
+          "  \"Bookings StartedFrom=2026-02-01&StartedTo=2026-01-01\": [],",
+          "  \"Bookings UserId=1\": [1],",
+          "  \"Bookings MinStartKm=12850\": [2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35],",
+          "  \"Bookings MaxStartKm=12850\": [1,2],",
+          "  \"Public/my-rentals CarId=2\": [],",
+          "  \"Public/my-rentals StartedFrom=2026-01-02\": [],",
+          "  \"Public/my-rentals StartedTo=2026-01-01\": [1],",
+          "  \"Public/my-rentals IsActive=true\": [],",
+          "  \"Public/my-rentals IsActive=false\": [1],",
+          "  \"Public/my-rentals StartedFrom=2026-02-01&StartedTo=2026-01-01\": [],",
+          "  \"Invoices InvoiceDateFrom=2026-01-03\": [2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35],",
+          "  \"Invoices InvoiceDateTo=2026-01-02\": [1],",
+          "  \"Invoices InvoiceDateTo=2026-01-01\": [],",
+          "  \"Invoices IsPaid=false\": [2,4,6,8,10,12,14,16,18,20,22,24,26,28,30,32,34],",
+          "  \"Invoices IsPaid=true\": [1,3,5,7,9,11,13,15,17,19,21,23,25,27,29,31,33,35],",
+          "  \"Invoices InvoiceDateFrom=2026-02-01&InvoiceDateTo=2026-01-01\": [],",
+          "  \"Invoices UserId=2\": [2],",
+          "  \"Invoices DueDateFrom=2026-01-17\": [2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35],",
+          "  \"Invoices DueDateTo=2026-01-16\": [1],",
+          "  \"Public/my-invoices InvoiceDateFrom=2026-01-03\": [],",
+          "  \"Public/my-invoices InvoiceDateTo=2026-01-02\": [1],",
+          "  \"Public/my-invoices InvoiceDateTo=2026-01-01\": [],",
+          "  \"Public/my-invoices IsPaid=false\": [],",
+          "  \"Public/my-invoices IsPaid=true\": [1],",
+          "  \"Public/my-invoices InvoiceDateFrom=2026-02-01&InvoiceDateTo=2026-01-01\": [],",
+          "  \"InvoiceLines BookingId=3\": [3],",
+          "  \"InvoiceLines LineItem=xyz\": [],",
+          "  \"InvoiceLines Unit=h\": [],",
+          "  \"InvoiceLines MinPrice=30\": [2,3,4,5,7,8,9,10,12,13,14,15,17,18,19,20,22,23,24,25,27,28,29,30,31,32,33,34,35],",
+          "  \"InvoiceLines MaxPrice=30\": [1,6,11,16,21,26,31],",
+          "  \"InvoiceLines MinTotal=30\": [2,3,4,5,7,8,9,10,12,13,14,15,17,18,19,20,22,23,24,25,27,28,29,30,31,32,33,34,35],",
+          "  \"InvoiceLines MaxTotal=30\": [1,6,11,16,21,26,31],",
+          "  \"InvoiceLines MinTotal=30&MaxTotal=20\": [],",
+          "};",
+          "const early = [\"Cars MinKmRate=1&MaxKmRate=0\",\"Public/available-cars MinKmRate=1&MaxKmRate=0\",\"CarModels MinKmRate=1&MaxKmRate=0\",\"CarManufacturers Id=0\",\"Users Id=0\",\"Bookings StartedFrom=2026-02-01&StartedTo=2026-01-01\",\"Public/my-rentals StartedFrom=2026-02-01&StartedTo=2026-01-01\",\"Invoices InvoiceDateFrom=2026-02-01&InvoiceDateTo=2026-01-01\",\"Public/my-invoices InvoiceDateFrom=2026-02-01&InvoiceDateTo=2026-01-01\",\"InvoiceLines MinTotal=30&MaxTotal=20\"];",
+          "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+          "const value = pm.response.json().value;",
+          "if (pm.request.method === \"POST\") {",
+          "  pm.variables.set(\"token\", value);",
+          " } else if (pm.info.requestName === \"Autofailid\") {",
+          "  pm.variables.set(\"files\", value);",
+          "} else if (pm.info.requestName === \"Failinime osa\") {",
+          "  const matches = pm.variables.get(\"files\").filter(name => name.toLowerCase().includes(\"front\"));",
+          "  pm.test(\"Failinime filter\", () => pm.expect(value).to.have.members(matches));",
+          "} else {",
+          "  const ids = (value.results || value).map(row => row.id).sort((a,b) => a-b);",
+          "  pm.test(\"Kirjete ID-d\", () => pm.expect(ids).to.eql(expected[pm.info.requestName]));",
+          "  if (value.results) {",
+          "    pm.test(\"Kirjete arv\", () => pm.expect(value.rowCount).to.eql(ids.length));",
+          "    if (early.includes(pm.info.requestName)) {",
+          "      pm.test(\"Tühi leht\", () => pm.expect([value.currentPage,value.pageCount,value.pageSize]).to.eql([0,0,100]));",
+          "    }",
+          "  }",
+          "}"
+        ]
+      }
+    }
+  ]
+}
